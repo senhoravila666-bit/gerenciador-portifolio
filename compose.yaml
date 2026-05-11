@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: portifolio_db
+    environment:
+      POSTGRES_DB: portifolio_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - portifolio_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  portifolio_pgdata:
